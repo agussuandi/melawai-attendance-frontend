@@ -242,6 +242,14 @@
 
             //CEK WAKTU ISTIRAHAT
             if (event.keyCode === 121) {
+                const nik = document.getElementById('breakShow[nik]')
+                const name = document.getElementById('breakShow[name]')
+                const ist = document.getElementById('breakShow[ist]')
+
+                nik.value = ''
+                name.value = ''
+                ist.value = ''
+                
                 modalF10BreakShow.show()
                 return
             }
@@ -456,7 +464,7 @@
     
                 await sendRequest('POST', '/v2/attendance/break-show', {nik: nik.value})
                     .then(res => {
-                        name.value = res?.data?.employee_nik || ''
+                        name.value = res?.data?.employee_name || ''
                         ist.value = res?.data?.total_menit || ''
                     })
                     .catch(err => {
