@@ -167,6 +167,24 @@ const attendanceServices = {
             return { error: e.message };
         }
     },
+    async breakShow(req) {
+        try {
+            const { nik } = req.body
+            return axios.get(`${process.env.HOST_BACKEND}/api/v1/attendances/${nik}/breaks`, {
+                headers: {
+                    Authorization: `Bearer NON_TOKEN`
+                }
+            })
+                .then(result => {
+                    return result
+                })
+                .catch(err => {
+                    console.log(err)
+                })
+        } catch (e) {
+            return { error: e.message };
+        }
+    },
 }
 
 module.exports = attendanceServices

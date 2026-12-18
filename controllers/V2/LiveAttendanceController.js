@@ -68,6 +68,10 @@ const LiveAttendanceController = {
         const resHome = await attendanceServices.cetakEmail(req)
         return res.json(resHome.data)
     },
+    async breakShow(req, res) {
+        const resHome = await attendanceServices.breakShow(req)
+        return res.json(resHome.data)
+    },
 }
 
 module.exports = LiveAttendanceController
